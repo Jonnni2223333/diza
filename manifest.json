@@ -1,0 +1,5 @@
+{
+  "notes": "Admin panel added. Token removed from code; set BOT_TOKEN env variable in hosting.",
+  "admin_url": "/admin",
+  "static_images": "/static/images/"
+}

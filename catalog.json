@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "name": "Mini Torts Bent RT",
+    "currency": "₽",
+    "delivery_flat": 200
+  },
+  "categories": [
+    {
+      "id": "birthday",
+      "title": "День рождения",
+      "items": [
+        {
+          "id": "caramel",
+          "title": "Мини-торт 'Карамель'",
+          "price": 1200,
+          "image": "https://i.imgur.com/ZXq6Y6F.jpg",
+          "description": "Нежный бисквит, карамельный крем, 8 см."
+        },
+        {
+          "id": "choco",
+          "title": "Мини-торт 'Шоколад'",
+          "price": 1400,
+          "image": "https://i.imgur.com/0X5H1cK.jpg",
+          "description": "Шоколадный бисквит с муссом."
+        },
+        {
+          "id": "berry",
+          "title": "Мини-торт 'Ягодный'",
+          "price": 1000,
+          "image": "https://i.imgur.com/1A2b3cD.jpg",
+          "description": "Ягодный мусс, свежие ягоды."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Праздничные",
+      "items": [
+        {
+          "id": "w1",
+          "title": "Торт 'Классический'",
+          "price": 4500,
+          "image": "https://i.imgur.com/ABCDE1.jpg",
+          "description": "Большой торт на 20 персон."
+        }
+      ]
+    }
+  ]
+}

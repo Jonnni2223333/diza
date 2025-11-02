@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Admin - Orders</title></head>
+<body>
+<h2>Админ-панель — Заказы</h2>
+<div id="info">Нажмите Refresh</div>
+<button onclick="load()">Refresh</button>
+<ul id="orders"></ul>
+<script>
+async function load(){
+  document.getElementById('info').innerText='Загрузка...';
+  const res = await fetch('/admin/orders');
+  const data = await res.json();
+  const ul = document.getElementById('orders');
+  ul.innerHTML='';
+  data.forEach(o=>{
+    const li = document.createElement('li');
+    li.innerHTML = '<b>ID:'+o.id+'</b> — '+(o.status||'new')+' — '+(o.total||'')+'<br/>' +
+                   'Клиент: '+(o.customer||'')+' '+(o.phone||'')+'<br/>' +
+                   'Адрес: '+(o.address||'')+'<br/>' +
+                   '<button onclick="set('+o.id+',\'approved\')">Approve</button> ' +
+                   '<button onclick="set('+o.id+',\'on_way\')">On way</button> ' +
+                   '<button onclick="set('+o.id+',\'delivered\')">Delivered</button> ' +
+                   '<pre>'+JSON.stringify(o.items||[],null,2)+'</pre>';
+    ul.appendChild(li);
+  });
+  document.getElementById('info').innerText='Loaded: '+data.length;
+}
+async function set(id,status){
+  await fetch('/admin/order/'+id+'/status', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({status})});
+  load();
+}
+load();
+</script>
+</body>
+</html>
